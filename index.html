@@ -1,5 +1,7 @@
+
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#633744">
@@ -110,6 +112,103 @@ footer strong{display:block;color:var(--wine-dark);font:22px Georgia,serif;margi
 .backtop{position:fixed;right:14px;bottom:14px;width:46px;height:46px;border:0;border-radius:50%;background:var(--wine);color:white;font-size:21px;box-shadow:var(--shadow);display:none;z-index:20}
 .backtop.show{display:block}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-inner{grid-template-columns:minmax(0,1fr) minmax(190px,.75fr)}}
+@media(max-width:680px){
+ .nav{padding:8px 12px;min-height:60px}.brand{font-size:15px;gap:7px}.logo{width:40px;height:40px;flex-basis:40px}
+ .menu{display:block}.calltop{display:none}
+ .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);padding:8px 18px 16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}
+ .links.open{display:flex}.links a{padding:13px 5px;border-bottom:1px solid #f1e7e4}
+ .hero-inner{display:flex;flex-direction:column;text-align:center;padding:44px 17px 38px;gap:28px}
+ .hero-copy{width:100%;min-width:0}.hero p{font-size:15px;line-height:1.8;margin-inline:auto}
+ .actions{justify-content:center;width:100%}.actions .btn{flex:1 1 160px;max-width:260px}
+ .art{width:min(70vw,245px);min-width:190px}
+ .section{padding:48px 14px}.heading{margin-bottom:25px}.heading p{font-size:14px;line-height:1.8}
+ .grid{grid-template-columns:minmax(0,1fr);gap:14px}.card{padding:20px}
+ .card h3{font-size:23px}.card li{font-size:14px;padding:9px 0}
+ .cardbuttons>*{flex-basis:120px}
+ .about-inner{grid-template-columns:minmax(0,1fr);text-align:center;padding:42px 17px;gap:22px}
+ .contactgrid{grid-template-columns:minmax(0,1fr);gap:13px}.contact{padding:20px 14px}
+ .admin-item{align-items:flex-start;flex-direction:column}.admin-item-actions{width:100%}.admin-item-actions button{flex:1}
+}
+@media(max-width:360px){
+ .brand{font-size:13px}.logo{width:36px;height:36px;flex-basis:36px}
+ .hero-inner{padding-inline:13px}.actions{flex-direction:column;align-items:stretch}.actions .btn{max-width:none;width:100%}
+ .cardbuttons{flex-direction:column}.cardbuttons>*{width:100%;flex-basis:auto}
+ .admin-actions{flex-direction:column}.admin-actions button{width:100%}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .modal,.admin-overlay{align-items:flex-start}.dialog,.admin-box{max-height:calc(100dvh - 20px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topline">BRIDAL BEAUTY · MAKEUP · CARE</div>
+<header><nav class="nav">
+ <a class="brand" href="#home"><button class="logo" id="adminLogo" type="button" aria-label="Avsar Beauty Parlour admin">✿</button><span class="brand-name">Avsar Beauty Parlour</span></a>
+ <button class="menu" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+ <div class="links" id="navLinks"><a href="#home">Home</a><a href="#packages">Packages</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+ <a class="calltop" id="headerCall" href="tel:+917623976147">Call Now ↗</a>
+</nav></header>
+
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+ <div class="hero-copy"><div class="eyebrow">Your special day, beautifully styled</div>
+ <h1>Make your bridal<br><em>moment unforgettable.</em></h1>
+ <p>Explore bridal makeup packages to help you feel confident, radiant and beautiful on your special day.</p>
+ <div class="actions"><a class="btn" href="#packages">Explore Packages ↓</a><a class="btn light" id="heroWhatsApp" href="whatsapp://send?phone=917623976147&amp;text=Hello%20Avsar%20Beauty%20Parlour%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a></div></div>
+ <div class="art"><div><div class="flower">❀</div><strong>Beauty begins<br>with you</strong><small>AVSAR BEAUTY PARLOUR</small></div></div>
+</div></section>
+
+<section class="section" id="packages"><div class="heading"><div class="eyebrow">Find your bridal look</div><h2>Our Bridal Packages</h2><p>Select a package to view its price and full details, or enquire directly.</p></div><div class="grid" id="packageGrid">
+ <article class="card">
+ <div class="number">BRIDAL PACKAGE 01</div>
+ <h3>Simple Bridal Makeup</h3><div class="price">₹ 10,000 <span>/ package</span></div>
+ <ul><li>1 × Beauty care</li><li>1 × Treatment</li><li>1 × Nail (Gel polish)</li><li>1 × Real flower brooch</li><li>2 × Time Ready</li><li>2 × Jewellery</li></ul>
+ <div class="cardbuttons"><button class="btn light details" type="button" data-view="p1">View Details</button><a class="btn" href="whatsapp://send?phone=917623976147&amp;text=Hello%20Avsar%20Beauty%20Parlour%2C%20I%20am%20interested%20in%20the%20Simple%20Bridal%20Makeup%20package%20(%E2%82%B9%2010%2C000).%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer">Enquire ↗</a></div>
+ </article>
+ <article class="card">
+ <div class="number">BRIDAL PACKAGE 02</div>
+ <h3>HD Makeup</h3><div class="price">₹ 12,500 <span>/ package</span></div>
+ <ul><li>1 × Beauty care</li><li>1 × Treatment</li><li>1 × Nail (Gel polish)</li><li>1 × Real flower brooch</li><li>2 × Time Ready</li><li>2 × Jewellery</li><li>1 × Spa</li></ul>
+ <div class="cardbuttons"><button class="btn light details" type="button" data-view="p2">View Details</button><a class="btn" href="whatsapp://send?phone=917623976147&amp;text=Hello%20Avsar%20Beauty%20Parlour%2C%20I%20am%20interested%20in%20the%20HD%20Makeup%20package%20(%E2%82%B9%2012%2C500).%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer">Enquire ↗</a></div>
+ </article>
+ <article class="card featured">
+ <span class="tag">FEATURED</span>
+ <div class="number">BRIDAL PACKAGE 03</div>
+ <h3>3D Makeup</h3><div class="price">₹ 15,000 <span>/ package</span></div>
+ <ul><li>1 × Beauty care</li><li>2 × Treatment</li><li>1 × Nail (Extension)</li><li>1 × Real flower brooch</li><li>3 × Time Ready</li><li>3 × Jewellery</li><li>1 × Spa</li></ul>
+ <div class="cardbuttons"><button class="btn light details" type="button" data-view="p3">View Details</button><a class="btn" href="whatsapp://send?phone=917623976147&amp;text=Hello%20Avsar%20Beauty%20Parlour%2C%20I%20am%20interested%20in%20the%203D%20Makeup%20package%20(%E2%82%B9%2015%2C000).%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer">Enquire ↗</a></div>
+ </article>
+ <article class="card">
+ <div class="number">BRIDAL PACKAGE 04</div>
+ <h3>Waterproof Makeup</h3><div class="price">₹ 20,000 <span>/ package</span></div>
+ <ul><li>2 × Beauty care</li><li>2 × Treatment</li><li>1 × Nail (Extension)</li><li>1 × Real flower brooch</li><li>4 × Time Ready</li><li>3 × Jewellery</li><li>1 × Spa</li></ul>
+ <div class="cardbuttons"><button class="btn light details" type="button" data-view="p4">View Details</button><a class="btn" href="whatsapp://send?phone=917623976147&amp;text=Hello%20Avsar%20Beauty%20Parlour%2C%20I%20am%20interested%20in%20the%20Waterproof%20Makeup%20package%20(%E2%82%B9%2020%2C000).%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer">Enquire ↗</a></div>
+ </article>
+</div></section>
+
+<section class="about" id="about"><div class="about-inner"><div><div class="eyebrow" style="color:#e8bfc0">A little about us</div><h2>Celebrate the beauty that is uniquely yours.</h2><p>Explore bridal makeup packages from Avsar Beauty Parlour and contact us to discuss your preferred package.</p></div><div class="seal">AVSAR<br><small style="font:11px Arial;letter-spacing:2px">BEAUTY PARLOUR</small><br>✿</div></div></section>
+
+<section class="section" id="contact"><div class="heading"><div class="eyebrow">We would love to hear from you</div><h2>Get in Touch</h2><p>Call or WhatsApp either contact, visit Instagram, or view our locations.</p></div>
+<div class="contactgrid" id="contactGrid">
+ <div class="contact"><div class="ico">☎</div><h3>Call / WhatsApp</h3><p>Mital Rajodiya<br>7623976147</p><a href="tel:+917623976147">Call Mital Rajodiya</a><br><a href="whatsapp://send?phone=917623976147&amp;text=Hello%20Avsar%20Beauty%20Parlour%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer">WhatsApp Main Number</a></div>
+ <div class="contact"><div class="ico">☎</div><h3>Second Contact</h3><p>paras Rajodiya<br>8980748423</p><a href="tel:+918980748423">Call paras Rajodiya</a><br><a href="whatsapp://send?phone=918980748423&amp;text=Hello%20Avsar%20Beauty%20Parlour%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer">WhatsApp Second Number</a></div>
+ <div class="contact"><div class="ico">◎</div><h3>Instagram &amp; Locations</h3><p>https://www.instagram.com/avsar_beauty_parlour_matirala/</p><a href="https://www.instagram.com/avsar_beauty_parlour_matirala/" target="_blank" rel="noopener noreferrer">Open Instagram ↗</a><br><div style="margin-top:8px">
+ <div class="loc-block"><strong>Location 1</strong><br><span>fulvadi plot, matirala</span><br><a href="https://maps.app.goo.gl/t8tkqKXvSnnmBwGD6?g_st=ac" target="_blank" rel="noopener noreferrer">Open Map ↗</a></div>
+ <div class="loc-block"><strong>Location 2</strong><br><span>mavdi rajkot, atkot</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=mavdi%20rajkot%2C%20%0Aatkot" target="_blank" rel="noopener noreferrer">Open Map ↗</a></div>
+ </div></div>
+</div></section>
+</main>
+
+<footer><strong>Avsar Beauty Parlour</strong>Bridal Makeup · Beauty Care<br>© <span id="year">2026</span> Avsar Beauty Parlour</footer>
+
+<div class="modal" id="packageModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog">
+ <button class="close" id="closePackage" type="button" aria-label="Close">×</button><div class="eyebrow">Bridal package details</div><h2 id="modalTitle"></h2><div class="price" id="modalPrice"></div><ul id="modalItems"></ul>
+ <div class="dialog-actions"><a class="btn" id="modalWA1" target="_blank" rel="noopener noreferrer">WhatsApp 1</a><a class="btn light" id="modalWA2" target="_blank" rel="noopener noreferrer">WhatsApp 2</a></div>
+</div></div>
+
+<div class="admin-overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><div class="admin-box">
+ <button class="close" id="closeAdmin" type="button" aria-label="Close(0,1fr))}.hero-inner{grid-template-columns:minmax(0,1fr) minmax(190px,.75fr)}}
 @media(max-width:680px){
  .nav{padding:8px 12px;min-height:60px}.brand{font-size:15px;gap:7px}.logo{width:40px;height:40px;flex-basis:40px}
  .menu{display:block}.calltop{display:none}
